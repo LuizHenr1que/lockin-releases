@@ -74,6 +74,10 @@ jobs:
           "exe_path=$($exe.FullName)" >> $env:GITHUB_OUTPUT
           "sig_path=$($exe.FullName).sig" >> $env:GITHUB_OUTPUT
           "json_path=$((Resolve-Path latest.json).Path)" >> $env:GITHUB_OUTPUT
+          # Same installer under a fixed name, so the site can always link to
+          # releases/latest/download/LockIn-Setup.exe.
+          Copy-Item $exe.FullName LockIn-Setup.exe
+          "setup_path=$((Resolve-Path LockIn-Setup.exe).Path)" >> $env:GITHUB_OUTPUT
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ inputs.tag }}
@@ -87,3 +91,4 @@ jobs:
             ${{ steps.pack.outputs.exe_path }}
             ${{ steps.pack.outputs.sig_path }}
             ${{ steps.pack.outputs.json_path }}
+            ${{ steps.pack.outputs.setup_path }}
